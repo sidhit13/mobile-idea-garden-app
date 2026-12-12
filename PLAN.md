@@ -86,6 +86,12 @@ A mobile idea journal and brainstorming tool. The owner gets ideas everywhere (w
 
 ## Next
 
+0. **Set up this folder (first session here, 2026-12-12).** This folder is a copy of the project, now in the owner's own private repository (https://github.com/sidhit13/my-app); the copy left out downloaded and generated files. Before other work:
+   - Run `npm install`, since `node_modules` wasn't copied, then `npm test` to check that everything still passes.
+   - Before publishing, link the folder to Vercel once: `npx vercel@66.6.0 link --project mobile-idea-garden`. The live site keeps running without this.
+   - Before opening Xcode, run `npm run ios` to rebuild the iPhone app's web files. Free signing runs out around 2026-12-15; to reinstall, plug in the phone, run `npm run ios`, then `npx cap open ios`, and press Run.
+   - `.env.local` (the Supabase settings) came along and stays out of Git; `.env.example` shows what it holds.
+
 1. **iOS app polish, when the owner picks it up:** the App Store steps below (the app, its icon, and its launch screen are done; see Done).
 
 Later, before submitting to the App Store (the owner wants it submittable one day):
