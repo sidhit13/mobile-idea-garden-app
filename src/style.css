@@ -1,0 +1,2912 @@
+:root {
+  --bg: #f3f1e7;
+  --bg-ground: #e3ead2;
+  --surface: #fffdf7;
+  --text: #24291f;
+  --muted: #646b5a;
+  --border: #dcdcc8;
+  --accent: #3f7d4e;
+  --accent-text: #ffffff;
+  --accent-soft: #e2eedd;
+  --water: #3b82c4;
+  --error: #b3261e;
+  --success: #2f6f3e;
+  --soil: #8a6a4f;
+  --stem: #4f7a3a;
+  --leaf: #6aa84f;
+  --flower-center: #f7d774;
+  --violet: #6f4fc0;
+  --violet-eye: #ffffff;
+  --coneflower: #d36aa8;
+  --cone: #c8642c;
+  --cone-spike: #7a3a17;
+  --blazing: #a446c4;
+  --oak: #4c7a3c;
+  --oak-highlight: #6a9a52;
+  --bark: #6e523b;
+  --acorn: #a8763f;
+  --acorn-cap: #6b4b2c;
+  --wildflower: #a98bd6;
+  --meadow: #d3e5bd;
+  --bed: #a07a58;
+  --bed-edge: #8a6648;
+  --soil-speck: #9a7554;
+  --meadow-far: #c3d9a8;
+  --treeline: #8fb27a;
+  --willow-bark: #4a3f36;
+  --willow-leaves: #8aa653;
+  --willow-leaves-dark: #6a8542;
+  --willow-leaves-light: #a9c06c;
+  --bluestem: #6f9c95;
+  --bluestem-copper: #c07a45;
+  /* Deep clay for the top band and the bottom tab bar, and the dark text that reads on it. */
+  --band: #d69a78;
+  --band-ink: #161a12;
+  color-scheme: light;
+}
+
+/* The app sets data-theme from the phone's setting, or from the sun/moon switch while it's open. */
+:root[data-theme="dark"] {
+  --band: #3a271d;
+  --band-ink: #eef1e6;
+  --bg: #161b16;
+  --bg-ground: #1d2a1d;
+  --surface: #222a21;
+  --text: #eef1e6;
+  --muted: #a3ab98;
+  --border: #344033;
+  --accent: #86c595;
+  --accent-text: #12200f;
+  --accent-soft: #2b3c2b;
+  --water: #7db8ee;
+  --error: #ff8a80;
+  --success: #8fd69f;
+  --soil: #6b5440;
+  --stem: #78a862;
+  --leaf: #7fbf63;
+  --flower-center: #f9e08f;
+  --violet: #a78bf0;
+  --violet-eye: #f4f0ff;
+  --coneflower: #ec92c4;
+  --cone: #e07d43;
+  --cone-spike: #8f4a22;
+  --blazing: #cc78e6;
+  --oak: #5f9150;
+  --oak-highlight: #79ad65;
+  --bark: #8a6a4f;
+  --acorn: #c28d55;
+  --acorn-cap: #85613d;
+  --wildflower: #c3a8ef;
+  --meadow: #1f2f20;
+  --bed: #4a3a2c;
+  --bed-edge: #6b5440;
+  --soil-speck: #3d3024;
+  --meadow-far: #1a281b;
+  --treeline: #263a26;
+  --willow-bark: #2e2722;
+  --willow-leaves: #4f6634;
+  --willow-leaves-dark: #3c5028;
+  --willow-leaves-light: #637d40;
+  --bluestem: #46685f;
+  --bluestem-copper: #8a5634;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 160px, var(--bg-ground) 100%) fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Plant New Ideas and Completed in light mode sit on a warm light brown, like tree bark, so the cream cards stand out.
+   Gray and green text are darkened to stay easy to read on it. */
+:root[data-theme="light"] body:has(.garden-page, .tend-page, .doodle-page, .account-page) {
+  --brown-top: #f1e8d8;
+  --brown-bottom: #e9dcc6;
+  --muted: #4a5042;
+  --success: #275834;
+  --accent: #275834;
+  background: linear-gradient(to bottom, var(--brown-top) 0, var(--brown-top) 160px, var(--brown-bottom) 100%) fixed;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  /* Bottom padding keeps the floating button from covering the last plants. */
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(160px + env(safe-area-inset-bottom));
+}
+
+h1 {
+  margin: 8px 0 4px;
+  font-size: 32px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+/* Headings and idea names use Nunito, a friendly rounded font bundled with the app, so nothing loads from Google. */
+h1:not(.app-title),
+h2,
+.plot-text,
+.subtitle {
+  font-family: "Nunito Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The heading drawn letter by letter, each with a stem in place of one stroke. It shrinks to fit
+   narrow phones rather than wrapping. */
+.botanical-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 270px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.letter-ink,
+.letter-stem {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.letter-ink {
+  stroke: currentColor;
+  stroke-width: 3.4;
+}
+
+.letter-stem {
+  stroke: var(--stem);
+  stroke-width: 2.6;
+}
+
+.letter-leaf { fill: var(--leaf); }
+
+.app-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.logo-bulb {
+  fill: #fdf3c9;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.logo-base {
+  fill: var(--accent);
+}
+
+.logo-stem {
+  stroke: var(--stem);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.logo-leaf {
+  fill: var(--leaf);
+}
+
+/* Sun/moon switch: the highlighted side is the theme showing now. */
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  margin: 2px 0 6px;
+  padding: 2px;
+  /* The same dark green outline as the ? and Save & restore buttons beside it. */
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.help-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  vertical-align: top;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The light/dark switch and ? on the left, Save & restore on the right. */
+.header-tools {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Styled to match the ? button. */
+.backup-button {
+  display: inline-grid;
+  place-items: center;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 14px;
+  vertical-align: top;
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backup-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.backup-section h2,
+.backup-section .hint {
+  margin: 0;
+}
+
+.confirm-import[hidden] {
+  display: none;
+}
+
+.help-intro {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+
+.help-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: help-step;
+}
+
+.help-steps li {
+  position: relative;
+  padding: 12px 14px 12px 54px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  counter-increment: help-step;
+}
+
+.help-steps li::before {
+  content: counter(help-step);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.help-steps h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.help-steps p {
+  margin: 0;
+}
+
+/* Extras under the walkthrough: a list of titles, each opening to one line when tapped. */
+.help-more-heading {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.help-more {
+  margin: 0 0 20px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.help-more details + details {
+  border-top: 1px solid var(--border);
+}
+
+.help-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.help-more summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that points down when closed and up when open. */
+.help-more summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.help-more details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.help-more p {
+  margin: 0;
+  padding: 0 14px 14px;
+}
+
+.theme-switch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-switch svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-switch[aria-checked="false"] .theme-sun,
+.theme-switch[aria-checked="true"] .theme-moon {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+
+/* The count of ideas on the left, Search on the right. */
+.subtitle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.search-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.search-button svg,
+.search-watering svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Search: a big box to type in, then the matching ideas as cards. */
+#search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+/* More specific than .hint, which would otherwise squeeze it against the search box. */
+.search-page .search-summary {
+  margin: 10px 0 12px;
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Like a highlighter: dark text on yellow in light and dark mode alike, so it's always readable. */
+/* Plain text, not the spaced-out row other entry labels use, so a highlight doesn't split the tag apart. */
+.search-result .entry-label {
+  display: block;
+}
+
+.search-result mark {
+  border-radius: 3px;
+  background: #f7d774;
+  color: #24291f;
+}
+
+.search-watering {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.search-watering svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: var(--water);
+  stroke: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Text for screen readers only: kept in the page but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Plants */
+
+.plant .soil {
+  fill: var(--soil);
+  opacity: 0.55;
+}
+
+.plant .stem {
+  fill: none;
+  stroke: var(--stem);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.plant .thin {
+  stroke-width: 1.6;
+}
+
+.plant .grass {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.plant .floret circle {
+  fill: var(--wildflower);
+}
+
+.plant .floret .floret-center {
+  fill: var(--flower-center);
+}
+
+.plant .trunk {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.plant .trunk-fill {
+  fill: var(--bark);
+}
+
+.plant .leaf {
+  fill: var(--leaf);
+}
+
+.plant .violet-petal {
+  fill: var(--violet);
+}
+
+.plant .violet-eye {
+  fill: var(--violet-eye);
+}
+
+.plant .flower-center {
+  fill: var(--flower-center);
+}
+
+.plant .coneflower-petal {
+  fill: var(--coneflower);
+}
+
+.plant .cone {
+  fill: var(--cone);
+}
+
+.plant .cone-spike {
+  fill: var(--cone-spike);
+}
+
+.plant .blazing-tuft {
+  fill: var(--blazing);
+}
+
+.plant .oak-crown {
+  fill: var(--oak);
+}
+
+.plant .oak-highlight {
+  fill: var(--oak-highlight);
+  opacity: 0.7;
+}
+
+.plant .acorn-nut {
+  fill: var(--acorn);
+}
+
+.plant .acorn-cap {
+  fill: var(--acorn-cap);
+}
+
+/* Switch between the two garden screens */
+
+/*
+ * The three main screens' tabs sit in a bar along the bottom of the screen, like most phone apps,
+ * so the top only holds the title and its buttons.
+ */
+.view-toggle {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  /* Three tabs, or four with Account when the app runs with accounts. */
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  /* The same clay as the top band, so the screen is framed top and bottom. */
+  background: var(--band);
+  box-shadow: 0 -2px 12px rgb(0 0 0 / 0.1);
+}
+
+.view-toggle a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 4px;
+  border-radius: 12px;
+  color: var(--band-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+
+.view-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.view-toggle a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/*
+ * The title and its buttons sit on a deep clay band above the lighter latte page, reaching the
+ * screen's edges (Sidhi's pick after trying brown, sage, sky blue, butter yellow, and lighter and deeper clays). The title's
+ * letters, stems, and leaves are darkened on it so they stay easy to see against the clay.
+ */
+.header-band {
+  margin: calc(-16px - env(safe-area-inset-top)) -16px 14px;
+  padding: calc(24px + env(safe-area-inset-top)) 16px 14px;
+  border-radius: 0 0 22px 22px;
+  background: var(--band);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  --stem: #2a4a18;
+  --leaf: #2f6420;
+}
+
+:root[data-theme="dark"] .header-band {
+  --stem: #78a862;
+  --leaf: #7fbf63;
+}
+
+.header-band .app-title {
+  margin-top: 0;
+  color: var(--band-ink);
+}
+
+/* Tend to Your Garden: the sky above, and planter boxes seen at a slant below it */
+
+/* The garden stretches down to the tab bar; this screen has no floating button to leave room for. */
+.tend-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+
+.tend-page .garden-scene {
+  flex: 1;
+}
+
+.garden-scene {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  border-radius: 20px;
+  background: var(--meadow);
+}
+
+.scene-empty {
+  margin: auto 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Weather and daylight. The scene's data-weather and data-time choose the look; plants react
+   only in how they're drawn, never in how much they've grown. */
+
+.garden-scene {
+  --shadow-x: 1px;
+  --shadow-y: 3px;
+  --shadow-alpha: 0.25;
+  --plant-saturate: 1;
+  --plant-brightness: 1;
+  --time-tint: #ffffff;
+  --time-strength: 0;
+  --weather-tint: #ffffff;
+  --weather-strength: 0;
+  --sun-glow: 0;
+  --scenery-light: 1;
+  /* Garden lights: how much brighter the plants are drawn, and how strongly each box glows. */
+  --plant-lift: 1;
+  --bed-glow: 0;
+  --scenery-gloom: 1;
+}
+
+/* Shadows lean away from the sun: west in the morning, east in the evening. */
+.garden-scene[data-time="dawn"] {
+  --shadow-x: -4px;
+  --shadow-y: 2px;
+  --time-tint: #f2c4c8;
+  --time-strength: 0.35;
+  --scenery-light: 0.9;
+}
+
+/* In the afternoon the sun has moved west, so shadows begin to lean east. */
+.garden-scene[data-time="afternoon"] {
+  --shadow-x: 3px;
+  --shadow-y: 3px;
+}
+
+.garden-scene[data-time="dusk"] {
+  --shadow-x: 4px;
+  --shadow-y: 2px;
+  --time-tint: #f0a868;
+  --time-strength: 0.4;
+  --scenery-light: 0.75;
+  --plant-lift: 1.05;
+  --bed-glow: 0.6;
+  --lit-bed: brightness(0.9) sepia(0.15);
+}
+
+.garden-scene[data-time="night"] {
+  --shadow-alpha: 0;
+  --time-tint: #2b3a70;
+  --time-strength: 0.5;
+  --scenery-light: 0.45;
+  --plant-lift: 1.1;
+  --bed-glow: 1;
+  --lit-bed: brightness(0.78) saturate(0.9);
+}
+
+.garden-scene[data-weather="sunny"] {
+  --shadow-alpha: 0.35;
+  --plant-saturate: 1.15;
+  --plant-brightness: 1.04;
+  --sun-glow: 0.25;
+}
+
+.garden-scene[data-weather="partlyCloudy"] {
+  --plant-saturate: 1.05;
+  --weather-tint: #e3e7ec;
+  --weather-strength: 0.2;
+  --sun-glow: 0.12;
+}
+
+.garden-scene[data-weather="overcast"] {
+  --shadow-alpha: 0.08;
+  --plant-saturate: 0.8;
+  --plant-brightness: 0.95;
+  --weather-tint: #b7bec8;
+  --weather-strength: 0.35;
+  --scenery-gloom: 0.88;
+}
+
+/* Rain leaves plants darker and richer, as if wet. */
+.garden-scene[data-weather="rain"] {
+  --shadow-alpha: 0.06;
+  --plant-saturate: 1.2;
+  --plant-brightness: 0.94;
+  --weather-tint: #97a5b8;
+  --weather-strength: 0.38;
+  --scenery-gloom: 0.78;
+}
+
+.garden-scene[data-time="night"][data-weather] {
+  --sun-glow: 0;
+  --shadow-alpha: 0;
+}
+
+/* The dark theme is already dim, so night only deepens it a little. */
+:root[data-theme="dark"] .garden-scene[data-time="night"] {
+  --time-strength: 0.35;
+}
+
+/* No z-index here: that would make the tints blend only with each other instead of with the garden. */
+.weather {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.weather .light,
+.weather::before,
+.weather::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 3s ease,
+    background-color 3s ease;
+}
+
+.weather .light {
+  background: var(--time-tint);
+  opacity: var(--time-strength);
+  mix-blend-mode: multiply;
+}
+
+.weather::before {
+  background: var(--weather-tint);
+  opacity: var(--weather-strength);
+  mix-blend-mode: multiply;
+}
+
+.weather::after {
+  background: radial-gradient(circle at 80% 0%, #fff3c4, transparent 70%);
+  opacity: var(--sun-glow);
+  mix-blend-mode: soft-light;
+}
+
+/* Cloud shadows drifting across the ground. */
+.cloud-shadows i {
+  position: absolute;
+  left: 0;
+  width: 220px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgb(20 30 45 / 0.22);
+  filter: blur(18px);
+  opacity: 0;
+  transform: translateX(-260px);
+  animation: drift 80s linear infinite;
+  transition: opacity 3s ease;
+}
+
+.cloud-shadows i:nth-child(1) { top: 4%; animation-duration: 75s; animation-delay: -20s; }
+.cloud-shadows i:nth-child(2) { top: 48%; animation-duration: 95s; animation-delay: -60s; }
+.cloud-shadows i:nth-child(3) { top: 24%; animation-duration: 85s; animation-delay: -5s; }
+.cloud-shadows i:nth-child(4) { top: 70%; animation-duration: 105s; animation-delay: -40s; }
+.cloud-shadows i:nth-child(5) { top: 88%; animation-duration: 90s; animation-delay: -75s; }
+
+.garden-scene[data-weather="partlyCloudy"] .cloud-shadows i:nth-child(-n + 2),
+.garden-scene[data-weather="overcast"] .cloud-shadows i,
+.garden-scene[data-weather="rain"] .cloud-shadows i {
+  opacity: 1;
+}
+
+@keyframes drift {
+  from { transform: translateX(-260px); }
+  to { transform: translateX(900px); }
+}
+
+/* Rain: thin streaks falling at a slight slant. */
+.rain {
+  display: none;
+}
+
+.garden-scene[data-weather="rain"] .rain {
+  display: block;
+}
+
+.rain i {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 1.5px;
+  height: 16px;
+  border-radius: 1px;
+  background: linear-gradient(transparent, rgb(215 230 255 / 0.85));
+  animation: rainfall var(--speed) linear var(--delay) infinite;
+}
+
+@keyframes rainfall {
+  from { transform: translate(0, 0) rotate(12deg); }
+  to { transform: translate(-90px, 1100px) rotate(12deg); }
+}
+
+/* The sky: its colors, the sun's place, and the clouds all follow the time of day and weather. */
+
+.garden-scene {
+  --sky-top: #5aa7e0;
+  --sky-bottom: #cfe9f7;
+  --sun-x: 68%;
+  --sun-y: 18%;
+  --sun-color: #ffd65a;
+  --sun-show: 1;
+  --night-show: 0;
+  --cloud: #ffffff;
+  --sky-gloom: 0;
+}
+
+.garden-scene[data-time="dawn"] {
+  --sky-top: #d99aa6;
+  --sky-bottom: #fde0c2;
+  --sun-x: 20%;
+  --sun-y: 64%;
+  --sun-color: #ffb25a;
+}
+
+.garden-scene[data-time="afternoon"] {
+  --sun-x: 72%;
+  --sun-y: 30%;
+}
+
+.garden-scene[data-time="dusk"] {
+  --sky-top: #5d4c90;
+  --sky-bottom: #f4a261;
+  --sun-x: 70%;
+  --sun-y: 62%;
+  --sun-color: #ff8f4a;
+}
+
+.garden-scene[data-time="night"] {
+  --sky-top: #0c1530;
+  --sky-bottom: #2a3663;
+  --sun-show: 0;
+  --night-show: 1;
+  --cloud: #5a6382;
+}
+
+.garden-scene[data-weather="overcast"] {
+  --cloud: #d2d7de;
+  --sky-gloom: 0.5;
+}
+
+.garden-scene[data-weather="rain"] {
+  --cloud: #9aa2ae;
+  --sky-gloom: 0.7;
+}
+
+.garden-scene[data-time="night"][data-weather="overcast"],
+.garden-scene[data-time="night"][data-weather="rain"] {
+  --cloud: #3c445e;
+}
+
+.sky {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+  transition: background 3s ease;
+}
+
+/* A gray haze over the whole sky when it's overcast or raining. */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #8e96a3;
+  opacity: var(--sky-gloom);
+  transition: opacity 3s ease;
+}
+
+.sun,
+.moon,
+.stars {
+  position: absolute;
+  transition:
+    opacity 3s ease,
+    left 3s ease,
+    top 3s ease;
+}
+
+.sun {
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0 30%, var(--sun-color) 70%);
+  box-shadow: 0 0 36px 12px color-mix(in srgb, var(--sun-color) 55%, transparent);
+  opacity: var(--sun-show);
+}
+
+/* A crescent moon: the shadow of a circle, offset so only a sliver shows. */
+.moon {
+  left: 22%;
+  top: 20%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 9px 5px 0 0 #f1ecd2;
+  opacity: var(--night-show);
+}
+
+.stars {
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 30%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 34% 14%, #fff 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 52% 40%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 22%, #fff 0 1.3px, transparent 1.8px),
+    radial-gradient(circle at 88% 46%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 66%, #fff 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 80% 70%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 24% 58%, #fff 0 0.8px, transparent 1.3px);
+  opacity: var(--night-show);
+}
+
+.garden-scene[data-weather="overcast"] .stars,
+.garden-scene[data-weather="rain"] .stars {
+  opacity: calc(var(--night-show) * 0.2);
+}
+
+/* Puffy clouds: a rounded body with two bumps on top. */
+.sky-clouds i {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  width: 110px;
+  height: 34px;
+  border-radius: 34px;
+  background: var(--cloud);
+  opacity: 0;
+  transform: translateX(-140px);
+  animation: drift-sky 90s linear infinite;
+  transition:
+    opacity 3s ease,
+    background-color 3s ease;
+}
+
+.sky-clouds i::before,
+.sky-clouds i::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.sky-clouds i::before {
+  left: 18px;
+  width: 44px;
+  height: 40px;
+}
+
+.sky-clouds i::after {
+  left: 48px;
+  width: 52px;
+  height: 50px;
+}
+
+.sky-clouds i:nth-child(1) { top: 38%; animation-duration: 70s; animation-delay: -25s; }
+.sky-clouds i:nth-child(2) { top: 68%; animation-duration: 95s; animation-delay: -70s; scale: 0.8; }
+.sky-clouds i:nth-child(3) { top: 30%; animation-duration: 85s; animation-delay: -55s; scale: 1.2; }
+.sky-clouds i:nth-child(4) { top: 58%; animation-duration: 110s; animation-delay: -10s; }
+.sky-clouds i:nth-child(5) { top: 44%; animation-duration: 80s; animation-delay: -40s; scale: 1.3; }
+
+.garden-scene[data-weather="partlyCloudy"] .sky-clouds i:nth-child(-n + 2),
+.garden-scene[data-weather="overcast"] .sky-clouds i,
+.garden-scene[data-weather="rain"] .sky-clouds i {
+  opacity: 1;
+}
+
+@keyframes drift-sky {
+  from { transform: translateX(-140px); }
+  to { transform: translateX(720px); }
+}
+
+.sky .rain i {
+  z-index: 2;
+}
+
+/* The ground starts at a line of distant trees on the horizon. */
+.ground {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: flex-end;
+  align-content: flex-start;
+  gap: 4px 10px;
+  padding: 26px 8px 40px;
+  background:
+    radial-gradient(circle at 12px 0, var(--treeline) 13px, transparent 14px) 0 0 / 24px 14px repeat-x,
+    linear-gradient(to bottom, var(--meadow-far), var(--meadow) 160px);
+}
+
+/* A wooden planter box per tag: soil on top, corner posts, and the front board below.
+   Boxes toward the back are drawn smaller, as if farther away. */
+.scene-bed {
+  /* Plant size, and how far each plant rises above the soil; farther boxes get smaller plants. */
+  --plant-width: calc(70px + 26px * var(--depth));
+  --plant-height: calc(82px + 32px * var(--depth));
+  --plant-rise: calc(62px + 26px * var(--depth));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* At most three plants to a row, big enough to tell each plant's kind and color at a glance;
+     a box with more ideas holds them in further rows, each with room for its plants to rise. */
+  max-width: min(100%, calc(var(--plants-per-row) * var(--plant-width) + 22px));
+  /* Room above for the plants to rise, plus a gap so they don't press on the box behind. */
+  margin-top: calc(var(--plant-rise) + 22px);
+  min-width: 116px;
+  padding: 0 6px calc(6px + 6px * var(--depth));
+  border-right: 5px solid var(--bed-edge);
+  border-left: 5px solid var(--bed-edge);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, var(--soil-speck), var(--bed) 40%);
+  box-shadow: 0 calc(12px + 4px * var(--depth)) 0 var(--bed-edge);
+}
+
+/* At dusk and night each box is lit as if by garden lanterns, so ideas stay easy to see while the
+   rest of the garden is dark. The boxes rise above the evening tint (dimmed a little on their own
+   instead) and get a warm glow over them and their plants. The front grass and the napping cat
+   rise with them so they stay in front. */
+.garden-scene:is([data-time="dusk"], [data-time="night"]) .scene-bed {
+  z-index: 1;
+  filter: var(--lit-bed);
+}
+
+.garden-scene:is([data-time="dusk"], [data-time="night"]) .meadow-grass {
+  z-index: 1;
+  filter: brightness(calc(var(--scenery-light) * 1.1));
+}
+
+.bed-plants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: calc(var(--plant-rise) + 6px);
+}
+
+/* A small cream sign on the front of each box, dark on light so it reads in any weather or light.
+   A long tag wraps onto another line, so the whole name always shows. */
+.bed-label {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  max-width: 100%;
+  padding: 1px 8px;
+  border: 1px solid #8a6a45;
+  border-radius: 4px;
+  background: #f6efdc;
+  color: #2f2a1f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.scene-bed::after {
+  content: "";
+  position: absolute;
+  inset: calc(-70px - 30px * var(--depth)) -14% -8px;
+  background: radial-gradient(ellipse 58% 60% at 50% 72%, rgb(255 214 140 / 0.5), transparent 72%);
+  mix-blend-mode: screen;
+  opacity: var(--bed-glow);
+  pointer-events: none;
+  transition: opacity 3s ease;
+}
+
+.scene-plant {
+  flex: none;
+  width: var(--plant-width);
+  height: var(--plant-height);
+  margin-top: calc(-1 * var(--plant-rise));
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Drawings leave room to grow as an idea is watered, so in the garden they're enlarged from the
+   soil up, to make each plant's kind and color easy to see. Uses the separate "scale" property so
+   it combines with the hover zoom on "transform". */
+.scene-plant .plant {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  scale: 1.45;
+  /* Enlarged, each drawing's empty corners reach over its neighbors, so only the drawn parts catch
+     taps; a tap on empty space goes through to the plant underneath. */
+  pointer-events: none;
+  filter: drop-shadow(var(--shadow-x) var(--shadow-y) 1.5px rgb(0 0 0 / var(--shadow-alpha)))
+    saturate(var(--plant-saturate)) brightness(calc(var(--plant-brightness) * var(--plant-lift)));
+  transform-origin: 50% 90%;
+  transition:
+    transform 0.15s ease-out,
+    filter 3s ease;
+}
+
+/* On the narrowest phones, slightly smaller plants keep three to a row. */
+@media (max-width: 359px) {
+  .scene-bed {
+    --plant-width: calc(60px + 22px * var(--depth));
+    --plant-height: calc(70px + 26px * var(--depth));
+    --plant-rise: calc(53px + 21px * var(--depth));
+  }
+}
+
+.scene-plant .plant * {
+  pointer-events: visiblePainted;
+}
+
+/* The box provides the soil, so each plant's own patch of dirt is hidden. */
+.scene-plant .soil {
+  display: none;
+}
+
+.scene-plant:hover .plant,
+.scene-plant[aria-expanded="true"] .plant {
+  transform: scale(1.12);
+}
+
+/*
+ * Plants grow up out of their boxes one after another when the garden opens (each plant's
+ * --grow-delay is set in gardenScene.ts), then keep swaying in a breeze: a gentle one on clear
+ * days, more when it's cloudy, and most in the rain.
+ */
+.scene-plant .plant {
+  animation:
+    grow-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) var(--grow-delay, 0s) both,
+    sway-gentle 4.2s ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+.garden-scene[data-weather="partlyCloudy"] .scene-plant .plant {
+  animation:
+    grow-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) var(--grow-delay, 0s) both,
+    sway 3.4s ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+.garden-scene[data-weather="rain"] .scene-plant .plant {
+  animation:
+    grow-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.25) var(--grow-delay, 0s) both,
+    sway-hard 2.2s ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+/* Neighbors sway out of step, like real plants in a breeze. */
+.scene-plant:nth-child(3n + 1) .plant { --sway-delay: -1.1s; }
+.scene-plant:nth-child(3n + 2) .plant { --sway-delay: -2.3s; }
+
+/* "translate" and "opacity" leave "scale" (the plant's size) and "rotate" (the sway) alone. */
+@keyframes grow-in {
+  from { translate: 0 30%; opacity: 0; }
+  60% { opacity: 1; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes sway-gentle {
+  from { rotate: -1.2deg; }
+  to { rotate: 1.2deg; }
+}
+
+/* A tapped plant gives a quick wiggle before its card opens. It rotates the button around the plant,
+   so it doesn't interrupt the plant's own sway. */
+.scene-plant.wiggle {
+  transform-origin: 50% 90%;
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -6deg; }
+  45% { rotate: 5deg; }
+  70% { rotate: -3deg; }
+  85% { rotate: 1.5deg; }
+}
+
+/* Uses the separate "rotate" property so it doesn't fight the hover zoom on "transform". */
+@keyframes sway {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
+}
+
+@keyframes sway-hard {
+  from { rotate: -4deg; }
+  to { rotate: 4deg; }
+}
+
+/* Scenery around the edges: black willows at each side of the sky, little bluestem along the
+   front of the ground. It's drawn behind the boxes and never catches taps. */
+
+/* In front of the sky's gray haze, like the clouds, so at night they darken instead of turning pale;
+   the willows dim themselves for gray weather instead. */
+.willow {
+  position: absolute;
+  z-index: 1;
+  bottom: -4px;
+  width: 96px;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.willow-left {
+  left: -28px;
+}
+
+/* Flipped, so both willows lean in toward the garden. */
+.willow-right {
+  right: -28px;
+  scale: -1 1;
+}
+
+.willow-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: saturate(var(--plant-saturate))
+    brightness(calc(var(--plant-brightness) * var(--scenery-light) * var(--scenery-gloom)));
+  transition: filter 3s ease;
+}
+
+.willow-bark { fill: var(--willow-bark); }
+.willow-leaves { fill: var(--willow-leaves); }
+.willow-leaves-dark { fill: var(--willow-leaves-dark); }
+.willow-leaves-light { fill: var(--willow-leaves-light); }
+.willow-limb { fill: none; stroke: var(--willow-bark); stroke-width: 3; stroke-linecap: round; }
+
+.willow-crown {
+  transform-box: view-box;
+  transform-origin: 50% 70%;
+}
+
+/*
+ * An owl perched on the left willow's inner limb, only on clear or cloudy nights. It's dimmed a little
+ * for the dark, but its eyes glow so it can still be spotted. It blinks every few seconds and turns
+ * its head now and then.
+ */
+.willow-owl {
+  position: absolute;
+  top: 66px;
+  left: 46px;
+  display: none;
+  width: 22px;
+  overflow: visible;
+  filter: brightness(0.85);
+}
+
+.garden-scene[data-time="night"]:not([data-weather="rain"]) .willow-owl {
+  display: block;
+}
+
+.owl-body { fill: #6f5238; }
+.owl-belly { fill: #c9ad85; }
+.owl-bars { fill: none; stroke: #6f5238; stroke-width: 0.8; stroke-linecap: round; }
+.owl-feet { fill: none; stroke: #e0a530; stroke-width: 0.9; stroke-linecap: round; }
+.owl-disk { fill: #d9c3a0; }
+.owl-eye { fill: #f6c445; filter: drop-shadow(0 0 1.5px #ffd75a); }
+.owl-pupils { fill: #1b1712; }
+.owl-beak { fill: #e0a530; }
+.owl-lids { fill: #6f5238; }
+
+.owl-head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: owl-look 9s ease-in-out infinite;
+}
+
+.owl-lids ellipse {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  scale: 1 0;
+  animation: owl-blink 5s ease-in-out infinite;
+}
+
+@keyframes owl-blink {
+  0%, 90%, 100% { scale: 1 0; }
+  94% { scale: 1 1; }
+}
+
+@keyframes owl-look {
+  0%, 30%, 100% { rotate: 0deg; }
+  40%, 55% { rotate: -14deg; }
+  65%, 80% { rotate: 10deg; }
+}
+
+/* The garden sets --grass-height so the grass reaches just below the lowest plant. */
+.meadow-grass {
+  --grass-height: 70px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.meadow-grass i {
+  position: absolute;
+  bottom: -3px;
+  left: var(--x);
+  width: 44px;
+  height: calc(var(--grass-height) * var(--height));
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+
+.bluestem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: saturate(var(--plant-saturate)) brightness(var(--plant-brightness));
+  transition: filter 3s ease;
+}
+
+.bluestem-blade,
+.bluestem-copper,
+.bluestem-seed {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bluestem-blade { stroke: var(--bluestem); }
+.bluestem-copper { stroke: var(--bluestem-copper); }
+.bluestem-seed { stroke: #e9e4d6; stroke-width: 3.5; opacity: 0.85; }
+
+/* The scenery feels the same breeze as the plants: a light one when sunny, more when cloudy, most in the rain. */
+.garden-scene[data-weather="sunny"] .meadow-grass i,
+.garden-scene[data-weather="overcast"] .meadow-grass i {
+  animation: grass-sway 4s ease-in-out var(--delay) infinite alternate;
+}
+
+.garden-scene[data-weather="partlyCloudy"] .meadow-grass i {
+  animation: grass-sway 2.6s ease-in-out var(--delay) infinite alternate;
+}
+
+.garden-scene[data-weather="rain"] .meadow-grass i {
+  animation: grass-sway-hard 1.8s ease-in-out var(--delay) infinite alternate;
+}
+
+.willow-crown {
+  animation: willow-sway 6.5s ease-in-out infinite alternate;
+}
+
+.garden-scene[data-weather="partlyCloudy"] .willow-crown {
+  animation: willow-sway 4.5s ease-in-out infinite alternate;
+}
+
+.garden-scene[data-weather="rain"] .willow-crown {
+  animation: willow-sway-hard 2.8s ease-in-out infinite alternate;
+}
+
+.willow-right .willow-crown {
+  animation-delay: -1.6s;
+}
+
+@keyframes grass-sway {
+  from { rotate: -3deg; }
+  to { rotate: 4deg; }
+}
+
+@keyframes grass-sway-hard {
+  from { rotate: -6deg; }
+  to { rotate: 9deg; }
+}
+
+@keyframes willow-sway {
+  from { rotate: -1.5deg; }
+  to { rotate: 1.5deg; }
+}
+
+@keyframes willow-sway-hard {
+  from { rotate: -3deg; }
+  to { rotate: 3.5deg; }
+}
+
+/* Animals. None of them catch taps, so tapping always reaches the plants. */
+
+.animal {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.animal-dark { fill: #2a2320; }
+.monarch-wing { fill: #e8812a; stroke: #2a2320; stroke-width: 0.9; }
+.bee-body { fill: #f2c230; }
+.bee-stripes { fill: none; stroke: #2a2320; stroke-width: 1.6; }
+.bee-wing { fill: rgb(255 255 255 / 0.75); stroke: rgb(0 0 0 / 0.2); stroke-width: 0.4; }
+.cardinal { fill: #c8282e; }
+.cardinal-wing { fill: #a51f25; }
+.cardinal-beak { fill: #f2a03d; }
+.rabbit-fur { fill: #9c7b5c; }
+.rabbit-tail { fill: #f4efe6; }
+.snail-body { fill: #c9a98a; }
+.snail-antennae { fill: none; stroke: #c9a98a; stroke-width: 1.2; stroke-linecap: round; }
+.snail-shell { fill: #a8673a; }
+.snail-spiral { fill: none; stroke: #6e3f1f; stroke-width: 1.2; }
+.cat-fur { fill: #3b3a40; }
+.cat-eye { fill: #f5d74a; filter: drop-shadow(0 0 2px #f5d74a); }
+.tabby { fill: #e39a4a; }
+.tabby-stripe { fill: none; stroke: #b8692b; stroke-width: 1.6; stroke-linecap: round; }
+.sleeping-eye { fill: none; stroke: #6b3a14; stroke-width: 1.2; stroke-linecap: round; }
+.snooze { fill: none; stroke: #5b6a52; stroke-width: 1.4; stroke-linejoin: round; }
+
+/* A visitor crosses the garden from one side to the other, then leaves. */
+.visitor {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: calc(12% + var(--lane) * 0.7);
+  pointer-events: none;
+  animation: cross var(--trip, 12s) linear forwards;
+}
+
+.visitor.leftward {
+  animation-direction: reverse;
+}
+
+.visitor.leftward .visitor-body {
+  scale: -1 1;
+}
+
+@keyframes cross {
+  from { left: -70px; }
+  to { left: calc(100% + 20px); }
+}
+
+.visitor-butterfly { --trip: 14s; width: 28px; }
+.visitor-bee { --trip: 8s; width: 18px; }
+.visitor-bird { --trip: 6s; width: 36px; top: calc(12% + var(--lane) * 0.4); }
+.visitor-rabbit { --trip: 10s; width: 38px; }
+.visitor-snail { --trip: 40s; width: 26px; }
+.visitor-cat { --trip: 16s; width: 50px; }
+.visitor-owl { --trip: 9s; width: 40px; top: calc(8% + var(--lane) * 0.35); }
+
+.visitor-butterfly .visitor-body { animation: bob 1.6s ease-in-out infinite alternate; --bob: 10px; }
+.visitor-bee .visitor-body { animation: bob 0.5s ease-in-out infinite alternate; --bob: 5px; }
+.visitor-bird .visitor-body { animation: bob 1s ease-in-out infinite alternate; --bob: 4px; }
+.visitor-cat .visitor-body { animation: bob 0.5s ease-in-out infinite alternate; --bob: 1px; }
+.visitor-owl .visitor-body { animation: bob 1.3s ease-in-out infinite alternate; --bob: 5px; }
+.visitor-rabbit .visitor-body { animation: hop 0.7s ease-out infinite; }
+
+.visitor-butterfly .wings { transform-origin: 15px 12px; animation: flap 0.25s ease-in-out infinite alternate; }
+.visitor-bee .wings { animation: flutter 0.08s linear infinite alternate; }
+.visitor-bird .wings { transform-origin: 18px 14px; animation: wingbeat 0.3s ease-in-out infinite alternate; }
+.visitor-cat .legs { animation: step 0.5s ease-in-out infinite alternate; }
+/* Owls beat their wings slowly and silently. */
+.visitor-owl .wings { transform-origin: 18px 13px; animation: wingbeat 0.55s ease-in-out infinite alternate; }
+.visitor-cat .legs-alt { animation-direction: alternate-reverse; }
+
+@keyframes bob {
+  from { translate: 0 calc(var(--bob) * -1); }
+  to { translate: 0 var(--bob); }
+}
+
+@keyframes hop {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -14px; }
+}
+
+@keyframes flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.3); }
+}
+
+@keyframes flutter {
+  from { opacity: 0.9; }
+  to { opacity: 0.3; }
+}
+
+@keyframes wingbeat {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-40deg); }
+}
+
+@keyframes step {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2px); }
+}
+
+/* By day, a few dandelion seeds drift slowly across the garden on the breeze. */
+.drifting-seeds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drifting-seeds i {
+  position: absolute;
+  top: var(--y);
+  left: -12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf3 0 30%, rgb(255 253 243 / 0.55) 31% 60%, transparent 61%);
+  opacity: 0;
+  animation: seed-drift var(--speed) linear var(--delay) infinite;
+}
+
+@keyframes seed-drift {
+  0% { left: -12px; translate: 0 0; opacity: 0; }
+  10% { opacity: 0.95; }
+  30% { translate: 0 -14px; }
+  55% { translate: 0 6px; }
+  80% { translate: 0 -10px; opacity: 0.9; }
+  100% { left: 100%; translate: 0 -4px; opacity: 0; }
+}
+
+/* Fireflies glow and wander at night. */
+.fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fireflies i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f9f2a0;
+  box-shadow: 0 0 8px 3px rgb(249 242 120 / 0.7);
+  animation: firefly 6s ease-in-out var(--delay) infinite;
+}
+
+@keyframes firefly {
+  0%, 100% { translate: 0 0; opacity: 0.2; }
+  25% { translate: 14px -10px; opacity: 1; }
+  50% { translate: 4px -22px; opacity: 0.3; }
+  75% { translate: -12px -8px; opacity: 0.9; }
+}
+
+/* A cat napping on the grass in front of the front planter box, breathing slowly. It takes its own
+   line in the garden, so it always stays in view. */
+/* In front of the tall grass, so it doesn't vanish into it. */
+.napping-cat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-basis: 100%;
+  justify-content: flex-end;
+  margin-top: 22px;
+  padding-right: 12%;
+  pointer-events: none;
+}
+
+.napping-cat .animal {
+  width: 56px;
+}
+
+.napping-cat .breathing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: breathe 3s ease-in-out infinite alternate;
+}
+
+.napping-cat .snooze {
+  animation: snooze 3s ease-out infinite;
+}
+
+@keyframes breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes snooze {
+  0% { translate: 0 6px; opacity: 0; }
+  30% { opacity: 1; }
+  100% { translate: 4px -8px; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-shadows i,
+  .sky-clouds i,
+  .rain i,
+  .scene-plant .plant,
+  .meadow-grass i,
+  .willow-crown,
+  .fireflies i,
+  .owl-head,
+  .owl-lids ellipse,
+  .scene-plant.wiggle,
+  .napping-cat * {
+    animation: none;
+    transition: none;
+  }
+
+  .drifting-seeds {
+    display: none;
+  }
+
+  .cloud-shadows i:nth-child(odd) { transform: translateX(10%); }
+  .cloud-shadows i:nth-child(even) { transform: translateX(120%); }
+  .sky-clouds i:nth-child(odd) { transform: translateX(20px); }
+  .sky-clouds i:nth-child(even) { transform: translateX(180px); }
+  .rain i { top: calc(var(--x) * 0.9); }
+}
+
+.card-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 0.35);
+}
+
+/* The card sits in the middle of the screen so it's never cut off at an edge. */
+.idea-card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 30;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+}
+
+.idea-card.preview {
+  pointer-events: none;
+}
+
+.card-tag-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.card-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.card-plant {
+  color: var(--muted);
+}
+
+.card-text {
+  margin: 0 0 8px;
+  font-size: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Garden */
+
+.beds {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bed-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.bed h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.icon-button:active {
+  background: var(--accent-soft);
+}
+
+.tag-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+}
+
+.editor-actions[hidden],
+.confirm-delete[hidden] {
+  display: none;
+}
+
+.editor-actions .danger-link {
+  margin-left: auto;
+}
+
+.link.danger-link {
+  color: var(--error);
+}
+
+.confirm-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-text {
+  margin: 0;
+  font-size: 15px;
+}
+
+.danger {
+  border: none;
+  background: var(--error);
+  color: var(--surface);
+}
+
+.bed-plant {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plots li {
+  position: relative;
+}
+
+/*
+ * A round check button in the card's corner, outside its link so tapping it doesn't open the idea.
+ * The circle is drawn smaller (32px) so it covers less of the card, while the button itself stays
+ * 44px, an invisible ring around the circle, so it's still easy to tap.
+ */
+.complete-idea {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+}
+
+.complete-idea::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.complete-idea svg {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plot {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 12px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plot:active {
+  transform: scale(0.98);
+}
+
+.plot .plant {
+  width: 100%;
+  height: 110px;
+}
+
+.plot-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.plot-date {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.plot-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.drop-icon {
+  width: 10px;
+  height: 13px;
+  fill: var(--water);
+  flex: none;
+}
+
+.just-planted {
+  animation: planted 0.9s ease-out;
+  border-color: var(--accent);
+}
+
+.empty-garden {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-garden .plant {
+  width: 140px;
+  height: 140px;
+}
+
+/* Raised 76px from the bottom, just above the 64px tab bar on the three main screens. */
+.plant-button {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.plant-button[hidden] {
+  display: none;
+}
+
+.water-button {
+  background: var(--water);
+}
+
+.water-button .drop-icon {
+  fill: currentColor;
+  width: 14px;
+  height: 18px;
+}
+
+/* Planting and watering forms */
+
+.sheet-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.capture,
+.water-form,
+.retag-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.water-form {
+  margin-top: 16px;
+}
+
+.retag-form {
+  margin-bottom: 16px;
+}
+
+.water-form[hidden],
+.retag-form[hidden] {
+  display: none;
+}
+
+.field-label {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+textarea,
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  /* 16px or larger stops iOS Safari from zooming in when a field is focused. */
+  font: inherit;
+  font-size: 17px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+textarea:focus,
+input:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tag-row,
+.plant-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 14px 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.chip .plant {
+  width: 30px;
+  height: 30px;
+}
+
+.chip[aria-checked="true"],
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+
+.add-chip {
+  padding-left: 14px;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.classify,
+.tag-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag-row[hidden],
+.button-row[hidden] {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The tag stays on one line, its text shrinking to fit if it's long, with a pencil beside it to change it. */
+.tag-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+
+.tag-line .idea-tag {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag-line .change-tag {
+  flex: none;
+  padding: 0;
+  color: var(--accent);
+}
+
+.tag-line .change-tag svg {
+  width: 20px;
+  height: 20px;
+}
+
+.change-tag {
+  padding: 0 4px;
+  font-size: 15px;
+}
+
+.change-tag[hidden] {
+  display: none;
+}
+
+.new-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.new-tag[hidden] {
+  display: none;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/*
+ * Every button is one of five kinds, so buttons that do similar things look the same everywhere:
+ * Main (.primary) for the one main action on a screen, Secondary (.secondary) for other actions,
+ * Quiet (.link) for small low-key actions, Delete (.danger and .danger-link), and the top bar's pills.
+ * Main, Secondary, and Delete share one shape and height, whether they're buttons or links.
+ */
+.primary,
+.secondary,
+.danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.capture .primary {
+  margin-top: 4px;
+}
+
+.secondary {
+  /* The soft fill barely differs from the page, so the outline is what shows the button's shape. */
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* Quiet: green text, no box and no underline. Undo, Change tag, Back, and Close look the same. */
+.link,
+.undo-button,
+.change-tag,
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Back, Cancel, and Close at the top of a screen line up with the page's left edge. */
+.back {
+  padding: 0;
+  font-size: 17px;
+}
+
+/* Reminder about ideas that haven't been watered in 5+ days. */
+.reminder-banner {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--water) 40%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--water) 12%, var(--surface));
+}
+
+.reminder-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.reminder-text .drop-icon {
+  width: 14px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.reminder-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminder-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.reminder-list a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.reminder-age {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 15px;
+}
+
+.status:empty {
+  min-height: 0;
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.undo-button {
+  padding: 0 8px;
+  font: inherit;
+  font-weight: 600;
+}
+
+.status.success {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Idea page */
+
+.plant-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.plant-stage .plant {
+  width: 220px;
+  height: 220px;
+  transform-origin: 50% 90%;
+}
+
+/* Thirsty plants on idea cards and idea pages brown and droop. */
+.plot.thirsty .plant,
+.plant-stage.thirsty .plant {
+  filter: sepia(0.95) brightness(0.85);
+  transform: skewX(-15deg) scaleY(0.78);
+  transform-origin: 50% 90%;
+}
+
+.idea-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.idea-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.entry {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.original {
+  border-left: 4px solid var(--accent);
+  margin-bottom: 24px;
+}
+
+.entry-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A pencil and a trash can sit together at the right, under the idea and under each watering. */
+.entry-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 2px -10px -8px;
+}
+
+.entry-actions .icon-button {
+  margin: 0;
+}
+
+.entry-actions .icon-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.entry-edit {
+  color: var(--accent);
+}
+
+.entry-delete {
+  color: var(--error);
+}
+
+.entry-actions[hidden],
+.edit-idea-form[hidden] {
+  display: none;
+}
+
+.edit-idea-form,
+.entry .confirm-delete {
+  margin-top: 8px;
+}
+
+.edit-idea-form textarea {
+  width: 100%;
+}
+
+.edit-watering-form[hidden] {
+  display: none;
+}
+
+.edit-watering-form {
+  margin-top: 8px;
+}
+
+.edit-watering-form textarea {
+  width: 100%;
+}
+
+/* Photos on an idea's page: three across, each with a button to remove it. */
+.photos {
+  margin-bottom: 24px;
+}
+
+.photo-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-list li {
+  position: relative;
+}
+
+.photo-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.remove-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  text-shadow: 0 0 4px rgb(0 0 0 / 0.9);
+}
+
+.photo-count {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+/* File pickers styled as buttons: the label is what's tapped. */
+.add-photo,
+.import-button {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.add-photo[hidden],
+.import-button[hidden] {
+  display: none;
+}
+
+.add-photo:focus-within,
+.import-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.suggestions {
+  margin-top: 24px;
+}
+
+.suggestions .hint {
+  margin-bottom: 10px;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion-list .entry-text {
+  margin-bottom: 8px;
+}
+
+.watering-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.empty-bed {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+/* Watering animation: drops fall on the plant, then it grows. */
+
+.drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drops i {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--water);
+  opacity: 0;
+}
+
+.drops i:nth-child(1) { left: calc(50% - 40px); }
+.drops i:nth-child(2) { left: calc(50% - 18px); animation-delay: 0.15s; }
+.drops i:nth-child(3) { left: calc(50% + 4px); animation-delay: 0.05s; }
+.drops i:nth-child(4) { left: calc(50% + 24px); animation-delay: 0.25s; }
+.drops i:nth-child(5) { left: calc(50% + 42px); animation-delay: 0.1s; }
+
+.watering .drops i {
+  animation: fall 0.7s ease-in;
+  animation-fill-mode: both;
+}
+
+.watering .plant {
+  animation: grow 0.7s ease-out 0.55s both;
+}
+
+@keyframes fall {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(150px); }
+}
+
+@keyframes grow {
+  0% { transform: scale(0.88); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes planted {
+  0% { transform: scale(0.85); opacity: 0.4; }
+  70% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watering .drops i,
+  .watering .plant,
+  .just-planted {
+    animation: none;
+  }
+}
+
+.water-form .primary {
+  background: var(--water);
+}
+
+/* Doodle: a sheet of paper to scribble on, with a pen, an eraser, and three stroke sizes */
+
+/* Room for the tab bar below Plant this doodle. */
+.doodle-page {
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+}
+
+.doodle-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* Each group of tools has the same dark green outline as the outlined buttons, so it stands out from the page. */
+.doodle-tool-group {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.doodle-tool,
+.doodle-size {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doodle-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.doodle-tool[aria-pressed="true"],
+.doodle-size[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+
+/* The size dots show the chosen pen color. */
+.doodle-dot {
+  display: block;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--ink, currentColor);
+}
+
+/* Eight color swatches share one row, even on a 320px phone. */
+.doodle-colors {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.doodle-color {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.doodle-color::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  /* A ring of the paper's cream, so black still shows on the dark-mode toolbar. */
+  border: 2px solid #fffdf7;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.doodle-color[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+
+.doodle-color[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* The paper stays cream in dark mode too, so the dark ink always shows. */
+.doodle-canvas {
+  display: block;
+  width: 100%;
+  /* About half the screen, so there's room above and below the paper to scroll with a finger. Measured
+     with Safari's toolbar showing (svh), so the paper doesn't change size as the toolbar hides while scrolling. */
+  height: min(50vh, 460px);
+  height: min(50svh, 460px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fffdf7;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.doodle-hint {
+  margin-top: 8px;
+}
+
+.doodle-plant {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.doodle-clear {
+  margin-left: auto;
+  padding: 0 4px;
+}
+
+.doodle-clear[hidden] {
+  display: none;
+}
+
+.doodle-confirm {
+  margin-bottom: 10px;
+}
+
+.doodle-status:not(:empty) {
+  margin-bottom: 8px;
+}
+
+
+/* Sign in: the app's title, a line about why to have an account, and one form that switches between
+   creating an account and signing in. */
+.sign-in-page {
+  max-width: 460px;
+}
+
+.sign-in-page .app-title {
+  margin: 12px 0 8px;
+}
+
+.sign-in-intro {
+  margin-bottom: 18px;
+}
+
+.sign-in-heading {
+  margin: 0 0 2px;
+  font-size: 22px;
+}
+
+.sign-in-password-hint {
+  margin: -4px 0 0;
+}
+
+.sign-in-form [hidden] {
+  display: none;
+}
+
+/* Forgot password? sits just under the password box, on the right. */
+.sign-in-forgot {
+  align-self: flex-end;
+  min-height: 36px;
+  margin: -6px -12px -4px 0;
+  font-size: 15px;
+}
+
+.sign-in-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.sign-in-switch {
+  margin: 14px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.sign-in-switch .link {
+  padding: 0 4px;
+}
+
+.sign-in-loading {
+  margin-top: 40vh;
+  text-align: center;
+}
+
+/* Account: who's signed in, a form to change the password, and Sign out. */
+.account-card {
+  margin-bottom: 14px;
+}
+
+.account-card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.account-email {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-card .primary {
+  margin-top: 4px;
+}
+
+.account-sign-out {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.account-sign-out .hint,
+.account-sign-out .status {
+  margin: 0;
+}
+
+.account-delete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.delete-account-form {
+  align-self: stretch;
+}
+
+.delete-account-form[hidden],
+.ask-delete-account[hidden] {
+  display: none;
+}
+
+.delete-account-form .status:empty {
+  display: none;
+}
+
+.account-privacy {
+  margin: 8px 0 0;
+}
+
+.account-privacy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+}

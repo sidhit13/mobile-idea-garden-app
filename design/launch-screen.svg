@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2732 2732">
+  <!-- The launch screen: the app icon's glowing lightbulb, centered on the same garden green.
+       iOS crops this square to fill the phone, so everything important stays near the middle. -->
+  <defs>
+    <radialGradient id="green" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#3a7a4a"/><stop offset="1" stop-color="#1f4a2b"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="2732" height="2732" fill="url(#green)"/>
+  <circle cx="1366" cy="1340" r="560" fill="url(#glow)"/>
+  <g transform="translate(1126 1111) scale(10)">
+    <path d="M24 6 C14 6 9 13 9 20 C9 26 13 29 15 33 L15 37 L33 37 L33 33 C35 29 39 26 39 20 C39 13 34 6 24 6 Z" fill="#fdf3c9" stroke="#f3e3b5" stroke-width="2"/>
+    <rect x="17" y="38" width="14" height="3" rx="1.5" fill="#f3e3b5"/>
+    <rect x="19" y="42" width="10" height="3" rx="1.5" fill="#f3e3b5"/>
+    <path d="M24 33 L24 20" stroke="#3e6a2c" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="19" cy="21" rx="5" ry="2.6" transform="rotate(-30 19 21)" fill="#6aa84f"/>
+    <ellipse cx="29" cy="18" rx="5" ry="2.6" transform="rotate(30 29 18)" fill="#6aa84f"/>
+  </g>
+</svg>

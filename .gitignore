@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+
+# Playwright results and reports
+e2e-results/
+e2e-report/
+.vercel
+.env*
+
+# Kept out of Git
+.env
+.env.*
+!.env.example

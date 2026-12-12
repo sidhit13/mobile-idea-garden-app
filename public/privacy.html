@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#d69a78" />
+    <title>Privacy Policy · Idea Garden</title>
+    <style>
+      :root {
+        --bg: #f3f1e7;
+        --surface: #fffdf7;
+        --text: #24291f;
+        --muted: #646b5a;
+        --accent: #3f7d4e;
+        --band: #d69a78;
+        --band-ink: #161a12;
+        --line: #ddd8c8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161b16;
+          --surface: #1f261f;
+          --text: #eef1e6;
+          --muted: #b5bcaa;
+          --accent: #8cc79a;
+          --band: #3a271d;
+          --band-ink: #eef1e6;
+          --line: #34402f;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      header {
+        background: var(--band);
+        color: var(--band-ink);
+        padding: calc(env(safe-area-inset-top) + 16px) 20px 18px;
+      }
+      header a {
+        display: inline-block;
+        min-height: 44px;
+        line-height: 44px;
+        color: inherit;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      h1 {
+        margin: 4px 0 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .updated {
+        margin: 6px 0 0;
+        font-size: 15px;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 8px 20px calc(env(safe-area-inset-bottom) + 40px);
+      }
+      section {
+        margin-top: 16px;
+        padding: 4px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+      h2 {
+        margin: 14px 0 6px;
+        font-size: 20px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .summary {
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="./" id="back">‹ Back to Idea Garden</a>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated December 8, 2026</p>
+    </header>
+    <main>
+      <p class="summary">
+        Idea Garden is a journal for growing your ideas. It keeps what you write so you can see it on any device you sign in
+        on. It doesn't show ads, track you, or sell anything about you.
+      </p>
+
+      <section>
+        <h2>What the app collects</h2>
+        <ul>
+          <li>
+            <strong>Your email and password</strong>, to sign you in. Passwords are stored scrambled (hashed), so no one,
+            including the app's owner, can read them.
+          </li>
+          <li>
+            <strong>Your garden:</strong> the ideas, waterings, tags, photos, and doodle you add. Photos are shrunk before
+            they're saved.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Where it's kept</h2>
+        <ul>
+          <li><strong>On your device</strong>, so the app opens quickly and works when you're offline.</li>
+          <li>
+            <strong>In your account</strong>, with <a href="https://supabase.com/privacy">Supabase</a>, the service that
+            handles sign-in and storage, so your garden follows you to other devices. Only you can read your garden.
+          </li>
+          <li>
+            The website and its suggestions service run on <a href="https://vercel.com/legal/privacy-policy">Vercel</a>,
+            which keeps the usual web server records, such as your device's IP address and browser.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Suggest next steps (AI)</h2>
+        <p>
+          Suggestions are only made when you tap <strong>Suggest next steps</strong>. Then the app sends that one idea's text
+          and its waterings to Google's Gemini AI, through the app's own server. It never sends your photos, tags, doodle,
+          email, or any other idea.
+        </p>
+        <p>
+          The app uses Gemini's free service. Under <a href="https://ai.google.dev/gemini-api/terms">Google's terms</a> for
+          it, Google may use what's sent to improve its products, and people at Google may read it. Don't ask for suggestions
+          on ideas that contain anything private.
+        </p>
+      </section>
+
+      <section>
+        <h2>What the app doesn't do</h2>
+        <ul>
+          <li>It doesn't use your location. The garden's weather and time of day come from your device's clock.</li>
+          <li>It has no ads, analytics, or tracking.</li>
+          <li>It never sells or shares your information, other than with the services named above to make the app work.</li>
+          <li>It only uses your camera or photos when you choose to add a photo, after asking permission.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Your choices</h2>
+        <ul>
+          <li>Edit or delete any idea or watering at any time.</li>
+          <li>Signing out removes your garden from that device; it stays in your account.</li>
+          <li>
+            <strong>Delete account</strong>, at the bottom of the Account tab, permanently erases your account and everything
+            saved in it.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Changes and questions</h2>
+        <p>
+          If what the app collects changes, this page will be updated and its date changed. Questions? Email
+          <a href="mailto:sidhit2@illinois.edu">sidhit2@illinois.edu</a>.
+        </p>
+      </section>
+    </main>
+    <script>
+      // Back returns to wherever the policy was opened from (like the Account tab); opened from a link, it opens the app.
+      document.getElementById("back").addEventListener("click", function (event) {
+        if (document.referrer !== "" && history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    </script>
+  </body>
+</html>
